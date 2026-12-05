@@ -1,6 +1,6 @@
-import { CanActivateFn } from '@angular/router';
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+
+import { CanActivateFn, Router } from '@angular/router';
 
 export const authGuard: CanActivateFn = () => {
   const router = inject(Router);
@@ -9,6 +9,7 @@ export const authGuard: CanActivateFn = () => {
 
   if (!token) {
     router.navigate(['/login']);
+
     return false;
   }
 
