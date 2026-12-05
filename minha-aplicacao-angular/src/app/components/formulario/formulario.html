@@ -1,0 +1,20 @@
+<form #loginForm="ngForm" (ngSubmit)="enviar(loginForm)">
+  <label for="username">Username</label>
+  <input id="username" name="username" [(ngModel)]="dados.username" required #username="ngModel" />
+  @if (username.invalid && username.touched) {
+    <small>Informe o username.</small>
+  }
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" [(ngModel)]="dados.password"
+         required minlength="6" #password="ngModel" />
+  @if (password.invalid && password.touched) {
+    <small>A senha precisa ter pelo menos 6 caracteres.</small>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid || carregando()">
+    {{ carregando() ? 'Enviando...' : 'Entrar' }}
+  </button>
+</form>
+
+<p>{{ mensagem() }}</p>

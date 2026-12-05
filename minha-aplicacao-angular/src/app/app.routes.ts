@@ -2,11 +2,7 @@ import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'produtos',
-    pathMatch: 'full',
-  },
+  { path: '', redirectTo: 'produtos', pathMatch: 'full' },
   {
     path: 'produtos',
     loadComponent: () =>
@@ -28,7 +24,8 @@ export const routes: Routes = [
       import('./pages/componente-pai/componente-pai').then((m) => m.ComponentePai),
   },
   {
-    path: '**',
-    redirectTo: 'produtos',
+    path: 'formulario',
+    loadComponent: () => import('./components/formulario/formulario').then((m) => m.Formulario),
   },
+  { path: '**', redirectTo: 'produtos' },
 ];
