@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { MatCardModule } from '../../material/material.exports';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-card',

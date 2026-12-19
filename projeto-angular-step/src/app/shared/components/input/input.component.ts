@@ -1,6 +1,8 @@
 import { Component, input } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { MatFormFieldModule, MatInputModule, ReactiveFormsModule } from '../../material/material.exports';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-input',

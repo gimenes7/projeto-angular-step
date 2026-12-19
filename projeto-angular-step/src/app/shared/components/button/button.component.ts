@@ -1,5 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
-import { MatButtonModule, MatIconModule, MatProgressSpinnerModule } from '../../material/material.exports';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger';
 

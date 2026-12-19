@@ -3,13 +3,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
-import {
-  MatAutocompleteModule,
-  MatFormFieldModule,
-  MatIconModule,
-  MatInputModule,
-  ReactiveFormsModule
-} from '../../material/material.exports';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { ReactiveFormsModule } from '@angular/forms';
 
 /**
  * Wrapper do MatAutocomplete: recebe o FormControl e as opções do pai,
