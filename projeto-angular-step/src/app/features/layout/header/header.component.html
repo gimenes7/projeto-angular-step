@@ -1,0 +1,63 @@
+<mat-toolbar class="toolbar">
+  <a routerLink="/products" class="logo">
+    <mat-icon>inventory_2</mat-icon>
+    <span>Gestão de Produtos</span>
+  </a>
+
+  <!-- Navegação desktop -->
+  <nav class="nav desktop">
+    <a matButton routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Produtos</a>
+    @if (user()?.role === 'admin') {
+      <a matButton routerLink="/products/new" routerLinkActive="active">Novo produto</a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+
+  <button matIconButton (click)="toggleTheme()" [matTooltip]="isDarkMode() ? 'Tema claro' : 'Tema escuro'" aria-label="Alternar tema">
+    <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  @if (user(); as u) {
+    <div class="user desktop">
+      <mat-icon>account_circle</mat-icon>
+      <div class="user-info">
+        <span class="user-name">{{ u.nome }}</span>
+        <span class="user-role">{{ u.role === 'admin' ? 'Administrador' : 'Usuário' }}</span>
+      </div>
+    </div>
+  }
+
+  <button matButton class="desktop" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    Sair
+  </button>
+
+  <!-- Menu hambúrguer (mobile) -->
+  <button matIconButton class="mobile" [matMenuTriggerFor]="menu" aria-label="Abrir menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu">
+    @if (user(); as u) {
+      <div class="menu-user">
+        <strong>{{ u.nome }}</strong>
+        <small>{{ u.role === 'admin' ? 'Administrador' : 'Usuário' }}</small>
+      </div>
+      <mat-divider />
+    }
+    <a mat-menu-item routerLink="/products">
+      <mat-icon>list</mat-icon>
+      <span>Produtos</span>
+    </a>
+    @if (user()?.role === 'admin') {
+      <a mat-menu-item routerLink="/products/new">
+        <mat-icon>add</mat-icon>
+        <span>Novo produto</span>
+      </a>
+    }
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Sair</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>
