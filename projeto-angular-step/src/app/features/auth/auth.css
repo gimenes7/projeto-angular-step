@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 140px);
+  padding: 16px;
+}
+app-card { width: 100%; max-width: 420px; }
+form { display: flex; flex-direction: column; gap: 4px; }
+.full-width { width: 100%; }
+.error-msg {
+  color: var(--mat-sys-error);
+  background: var(--mat-sys-error-container);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.success-msg {
+  color: var(--mat-sys-on-tertiary-container);
+  background: var(--mat-sys-tertiary-container);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+.footer-link { margin-top: 16px; text-align: center; }
+.footer-link a { color: var(--mat-sys-primary); }
+app-button { width: 100%; margin-top: 8px; }
