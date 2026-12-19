@@ -1,0 +1,21 @@
+<div class="wrapper">
+  <app-card [title]="productId() ? 'Editar produto' : 'Novo produto'" [subtitle]="productId() ? 'Altere os dados e salve' : 'Preencha os dados do produto'">
+    @if (loading()) {
+      <div class="state"><mat-spinner diameter="40" /></div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <app-input label="Nome" [control]="form.controls.nome" [error]="error('nome')" />
+        <div class="row">
+          <app-input label="Preço (R$)" type="number" [control]="form.controls.preco" [error]="error('preco')" />
+          <app-input label="Categoria" [control]="form.controls.categoria" [error]="error('categoria')" />
+        </div>
+        <app-input label="Descrição" [multiline]="true" [control]="form.controls.descricao" />
+
+        <div class="actions">
+          <app-button variant="secondary" icon="arrow_back" (clicked)="cancel()">Cancelar</app-button>
+          <app-button type="submit" icon="save" [loading]="saving()">Salvar</app-button>
+        </div>
+      </form>
+    }
+  </app-card>
+</div>

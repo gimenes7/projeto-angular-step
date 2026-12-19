@@ -1,0 +1,6 @@
+.wrapper { max-width: 640px; margin: 0 auto; }
+form { display: flex; flex-direction: column; gap: 4px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.state { display: flex; justify-content: center; padding: 32px; }
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
