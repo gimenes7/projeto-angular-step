@@ -1,12 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { PageLayoutComponent } from './features/layout/page-layout/page-layout.component';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [PageLayoutComponent],
+  template: `<app-page-layout />`
 })
-export class App {
-  protected readonly title = signal('projeto-angular-step');
-}
+export class App {}
