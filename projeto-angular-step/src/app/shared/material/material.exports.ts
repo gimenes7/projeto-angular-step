@@ -1,3 +1,6 @@
+// Referência centralizada dos módulos do Angular Material usados no projeto.
+// Obs.: no Angular 22 o compilador não resolve componentes standalone importando
+// NgModules via re-export local, por isso os componentes importam direto de @angular/material/*.
 export { MatButtonModule } from '@angular/material/button';
 export { MatInputModule } from '@angular/material/input';
 export { MatFormFieldModule } from '@angular/material/form-field';
