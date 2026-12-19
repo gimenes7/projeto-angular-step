@@ -1,0 +1,30 @@
+<app-card title="Criar conta" subtitle="Preencha seus dados">
+  @if (errorMessage()) {
+    <div class="error-msg" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <app-input label="Nome" autocomplete="name" [control]="form.controls.nome" [error]="error('nome')" />
+    <app-input label="Email" type="email" autocomplete="email" [control]="form.controls.email" [error]="error('email')" />
+    <app-input label="Senha" type="password" autocomplete="new-password" [control]="form.controls.senha" [error]="error('senha')" />
+    <app-input
+      label="Confirmar senha"
+      type="password"
+      autocomplete="new-password"
+      [control]="form.controls.confirmarSenha"
+      [error]="error('confirmarSenha')"
+    />
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Perfil</mat-label>
+      <mat-select formControlName="role">
+        <mat-option value="user">Usuário</mat-option>
+        <mat-option value="admin">Administrador</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <app-button type="submit" icon="person_add" [loading]="loading()">Cadastrar</app-button>
+  </form>
+
+  <p class="footer-link">Já tem conta? <a routerLink="/auth/login">Entrar</a></p>
+</app-card>

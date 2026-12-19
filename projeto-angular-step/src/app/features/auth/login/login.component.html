@@ -1,0 +1,16 @@
+<app-card title="Entrar" subtitle="Acesse a gestão de produtos">
+  @if (registered()) {
+    <div class="success-msg">Conta criada! Faça login para continuar.</div>
+  }
+  @if (errorMessage()) {
+    <div class="error-msg" role="alert">{{ errorMessage() }}</div>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <app-input label="Email" type="email" autocomplete="email" [control]="form.controls.email" [error]="emailError()" />
+    <app-input label="Senha" type="password" autocomplete="current-password" [control]="form.controls.senha" [error]="senhaError()" />
+    <app-button type="submit" icon="login" [loading]="loading()">Entrar</app-button>
+  </form>
+
+  <p class="footer-link">Não tem conta? <a routerLink="/auth/register">Cadastre-se</a></p>
+</app-card>
